@@ -9,7 +9,7 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
     $sql = $conn -> prepare("Select name,password from users where email=?");
     $sql -> bind_param("s",$email);
     $sql -> execute();
-    $sql -> bind_result($name);
+    $sql -> bind_result($name,$password);
     $sql -> fetch();
 
     if(password_verify($pass,$password)){
